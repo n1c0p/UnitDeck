@@ -103,6 +103,27 @@ async def test_app_lists_filters_and_runs_actions():
 
 
 @pytest.mark.asyncio
+async def test_manual_opens_with_f1_without_images():
+    from textual.widgets import MarkdownViewer
+
+    from unitdeck.tui.screens import ManualScreen
+
+    app = make_app(make_runtime("/nonexistent"))
+    async with app.run_test(size=(120, 34)) as pilot:
+        await pilot.pause()
+        await pilot.press("f1")
+        await pilot.pause()
+        assert isinstance(app.screen, ManualScreen)
+        viewer = app.screen.query_one(MarkdownViewer)
+        assert (
+            "![" not in viewer.document.source and "## The service list" in viewer.document.source
+        )
+        await pilot.press("escape")
+        await pilot.pause()
+        assert not isinstance(app.screen, ManualScreen)
+
+
+@pytest.mark.asyncio
 async def test_user_tab_linger_editor_and_new_service(tmp_path, monkeypatch):
     from textual.widgets import Input, TextArea
 

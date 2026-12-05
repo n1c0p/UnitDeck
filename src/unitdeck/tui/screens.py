@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 Nicola Palmieri (n1c0p)
-"""Modal screens of the terminal interface: confirmation, unit editor, new service."""
+"""Modal screens of the terminal interface: confirmation, manual, unit editor, new service."""
 
 from __future__ import annotations
 
@@ -18,15 +18,17 @@ from textual.widgets import (
     Footer,
     Input,
     Label,
+    MarkdownViewer,
     Select,
     Static,
     TabPane,
     TextArea,
 )
 
+from unitdeck import manual
 from unitdeck.backend import unitfiles
 from unitdeck.backend.base import Scope, SystemdBackend, Unit
-from unitdeck.i18n import tr
+from unitdeck.i18n import language, tr
 from unitdeck.messages import dropin_template
 from unitdeck.newservice import (
     REQUIRED,
@@ -93,6 +95,20 @@ class _Verifier:
             then(code == 0, lines)
 
         self._backend.runtime.run(args, None, done)
+
+
+class ManualScreen(ModalScreen[None]):
+    """The user manual, text only, with its table of contents."""
+
+    BINDINGS = [Binding("escape,q,f1", "close", "Close")]
+
+    def compose(self) -> ComposeResult:
+        text = manual.without_images(manual.load(language()))
+        yield MarkdownViewer(text, show_table_of_contents=True)
+        yield Footer()
+
+    def action_close(self) -> None:
+        self.dismiss()
 
 
 class EditScreen(ModalScreen[bool]):

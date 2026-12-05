@@ -13,7 +13,7 @@
 
 **UnitDeck** è un'applicazione desktop per Linux che permette di gestire i **servizi systemd**, sia **di sistema** sia **utente**, da un'interfaccia grafica semplice e ordinata.
 
-![Finestra principale di UnitDeck: la tab dei servizi di sistema](docs/screenshot.png)
+![Finestra principale di UnitDeck: la tab dei servizi di sistema](src/unitdeck/manual/img/it/gui-main.png)
 
 > **Stato: prime release (0.x).** La prima versione è pubblicata e utilizzabile; aspettati qualche spigolo e segnalalo nelle [issue](https://github.com/n1c0p/UnitDeck/issues).
 
@@ -101,6 +101,8 @@ In entrambi i casi la macchina ha bisogno di systemd, polkit con un agente di au
 
 ## Uso
 
+Il manuale completo è dentro l'applicazione, nella lingua selezionata: *Informazioni → Manuale* (`F1`) nell'applicazione desktop, con gli screenshot, e `F1` in `unitdeck-tui`. Lo stesso testo è sulla [pagina del progetto](https://n1c0p.github.io/UnitDeck/manual.html). Quello che segue è un riassunto.
+
 Le tab **Servizi di sistema** e **Servizi utente** elencano tutte le unit `.service` del manager di sistema e della sessione utente, comprese quelle installate ma non caricate. Elenco, stati e log non chiedono mai la password; la prima azione privilegiata su un servizio di sistema (avvio, arresto, abilitazione, …) apre il dialogo polkit del desktop, e annullarlo lascia il servizio com'era. Ogni riga ha i pulsanti avvia, ferma e riavvia più un menu "⋯" con ricarica, abilita/disabilita all'avvio, maschera/smaschera e log. Le stesse azioni sono disponibili dal menu del tasto destro e, sulla riga selezionata, da tastiera:
 
 | Scorciatoia | Azione |
@@ -110,21 +112,21 @@ Le tab **Servizi di sistema** e **Servizi utente** elencano tutte le unit `.serv
 | `Ctrl+R` | Riavvia |
 | `Ctrl+L` | Mostra log (anche doppio clic) |
 
-![Journal di un'unità fallita, errori in rosso](docs/screenshots/gui-logs.png)
+![Journal di un'unità fallita, errori in rosso](src/unitdeck/manual/img/it/gui-logs.png)
 
 ### Modificare un servizio
 
 *Modifica* (`Ctrl+E`) apre l'editor del servizio, con tre schede. *Costruttore* mostra le sezioni `[Unit]`, `[Service]` e `[Install]` come gruppi richiudibili accanto a un'anteprima del file aggiornata in tempo reale: scegli una direttiva dall'elenco (*Informazioni* la spiega con un esempio) e premi *Aggiungi*, poi imposta il valore con un campo adatto al suo tipo, riordina le righe trascinando la maniglia `≡`, leggi a cosa serve una riga con `ⓘ` e rimuovila con `✕`. I valori sospetti (una durata sbagliata, un percorso relativo, una direttiva scritta male) vengono segnalati nella riga. *Testo* è il file grezzo con evidenziazione sintattica e numeri di riga; le modifiche fatte lì arrivano al costruttore quando torni alla prima scheda, e commenti e direttive che il costruttore non conosce vengono conservati. *Configurazione effettiva* mostra il file unit più tutti i drop-in, con i rispettivi percorsi. Per una unit fornita da un pacchetto l'editor scrive un drop-in `override.conf` in `/etc/systemd/system/<unit>.d/` (o `~/.config/systemd/user/<unit>.d/` per i servizi utente): lì vanno solo le direttive che cambi, e gli aggiornamenti del pacchetto continuano a funzionare. Una casella permette invece di creare una copia completa della unit, che nasconde il file del pacchetto. Le unit create da te si modificano direttamente. Prima del salvataggio il file viene controllato con `systemd-analyze verify` e gli avvisi vengono mostrati; il file precedente resta come `.bak`; dopo il salvataggio UnitDeck esegue `daemon-reload` e propone di riavviare il servizio. *Ripristina originale* rimuove drop-in e copie locali di una unit di pacchetto (come `systemctl revert`), *Elimina* ferma, disabilita e rimuove una unit creata da te.
 
-![Editor del servizio su un'unità tua: scheda Costruttore con una direttiva scritta male segnalata e l'anteprima del file](docs/screenshots/gui-editor.png)
+![Editor del servizio su un'unità tua: scheda Costruttore con una direttiva scritta male segnalata e l'anteprima del file](src/unitdeck/manual/img/it/gui-editor.png)
 
-![Drop-in per un'unità di pacchetto: solo le direttive cambiate, salvate come override.conf](docs/screenshots/gui-dropin.png)
+![Drop-in per un'unità di pacchetto: solo le direttive cambiate, salvate come override.conf](src/unitdeck/manual/img/it/gui-dropin.png)
 
 ### Creare un servizio
 
 *Nuovo servizio* apre un wizard: nome e template, i campi propri del template quando ne ha (server e condivisione per il template SMB), l'editor del servizio precompilato dal template e controllato con `systemd-analyze verify` (per i servizi di sistema, senza `User=`/`Group=` il servizio gira come root), e le opzioni finali "abilita all'avvio" / "avvia subito". La unit viene scritta in `~/.config/systemd/user/` dalla tab utente o in `/etc/systemd/system/` dalla tab di sistema (tramite l'helper, quindi polkit chiede la password). I nomi già usati da una unit in qualunque percorso di ricerca di systemd vengono rifiutati.
 
-![Procedura del nuovo servizio: l'editor precompilato dal template, verificato con systemd-analyze](docs/screenshots/gui-new-service.png)
+![Procedura del nuovo servizio: l'editor precompilato dal template, verificato con systemd-analyze](src/unitdeck/manual/img/it/gui-new-service.png)
 
 I template sono semplici file in `src/unitdeck/templates/`: un servizio vuoto, un'attività oneshot con `RemainAfterExit`, un servizio long-running con `Restart=on-failure` e, solo per i servizi utente, una condivisione SMB montata con `gio` (richiede una sessione utente con D-Bus). Aggiungerne uno è una piccola pull request, vedi CONTRIBUTING.
 

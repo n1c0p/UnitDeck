@@ -8,6 +8,10 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e i
 
 ## [Unreleased]
 
+### Aggiunto
+
+- Manuale utente dentro l'applicazione, nella lingua selezionata (#73): *Informazioni → Manuale* (`F1`) nell'applicazione desktop, con screenshot ed elenco delle sezioni; `F1` in `unitdeck-tui`, solo testo con il suo indice. Lo stesso manuale è una pagina del sito del progetto, in inglese e in italiano, collegata dalla home. Un file Markdown per lingua è la sorgente di tutti e tre; gli screenshot del desktop sono generati una volta per lingua.
+
 ## [0.5.1] - 2026-12-05
 
 ### Corretto

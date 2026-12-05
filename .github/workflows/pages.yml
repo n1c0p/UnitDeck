@@ -2,15 +2,15 @@
 # SPDX-FileCopyrightText: 2026 Nicola Palmieri (n1c0p)
 #
 # Publishes site/ to GitHub Pages (https://n1c0p.github.io/UnitDeck/) whenever it
-# changes on main. The screenshot is copied from docs/ so the page and the README
-# share one image.
+# changes on main. The manual page is built from the manuals shipped in the package, and the
+# screenshots are the package's own, so the application, the README and the site share them.
 
 name: Pages
 
 on:
   push:
     branches: [main]
-    paths: [site/**, docs/screenshot.png, docs/screenshots/**, .github/workflows/pages.yml]
+    paths: [site/**, src/unitdeck/manual/**, docs/screenshots/**, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
@@ -30,13 +30,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
       - name: Assemble the site
         run: |
           set -eu
           mkdir -p _site
           cp site/index.html _site/
-          cp docs/screenshot.png _site/
           cp -r docs/screenshots _site/
+          pip install markdown-it-py
+          python site/build_manual.py _site
+          # the address of the preview image, already shared in links
+          cp src/unitdeck/manual/img/en/gui-main.png _site/screenshot.png
           cp packaging/icons/eu.nicop.unitdeck.svg _site/icon.svg
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
