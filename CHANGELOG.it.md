@@ -8,6 +8,10 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e i
 
 ## [Unreleased]
 
+### Corretto
+
+- Applicazione desktop in italiano: i pulsanti standard di Qt restavano in inglese (Back, Next e Cancel nella procedura guidata del nuovo servizio, il pulsante dei dettagli nei messaggi di errore). Ora viene caricata la traduzione di Qt per la lingua selezionata.
+
 ## [0.5.0] - 2026-11-10
 
 ### Aggiunto
