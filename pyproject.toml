@@ -45,7 +45,7 @@ Issues = "https://github.com/n1c0p/UnitDeck/issues"
 where = ["src"]
 
 [tool.setuptools.package-data]
-unitdeck = ["templates/*.service"]
+unitdeck = ["templates/*.service", "manual/*.md", "manual/img/*/*.png"]
 
 [tool.setuptools_scm]
 version_file = "src/unitdeck/_version.py"

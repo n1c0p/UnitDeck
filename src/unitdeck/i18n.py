@@ -57,6 +57,7 @@ IT = {
     "Settings": "Impostazioni",
     "Check for updates at startup": "Controlla aggiornamenti all'avvio",
     "Info": "Informazioni",
+    "Manual": "Manuale",
     "Check for updates…": "Controlla aggiornamenti…",
     "About UnitDeck…": "Informazioni su UnitDeck…",
     "About Qt…": "Informazioni su Qt…",

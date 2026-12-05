@@ -12,7 +12,8 @@ SYSTEM_LIB = runpy.run_path("unitdeck.spec.libs")["SYSTEM_LIB"]
 a = Analysis(
     ["src/unitdeck/__main__.py"],
     pathex=["src"],
-    datas=collect_data_files("unitdeck", includes=["templates/*.service"]) + copy_metadata("unitdeck"),
+    datas=collect_data_files("unitdeck", includes=["templates/*.service", "manual/*.md", "manual/img/*/*.png"])
+    + copy_metadata("unitdeck"),
     hiddenimports=["pkgutil"],  # imported by PyQt6/__init__.py, missed by the analysis on 3.12
     excludes=["tkinter", "PyQt6.QtQml", "PyQt6.QtQuick", "PyQt6.QtMultimedia", "PyQt6.QtWebEngineCore", "textual", "dbus_fast", "unitdeck.tui"],
     noarchive=False,

@@ -34,7 +34,16 @@ def main() -> None:
         import PyQt6.QtNetwork  # noqa: F401
         from PyQt6.QtWidgets import QApplication
 
+        from unitdeck import manual
+
         QApplication(sys.argv)
+        missing = [
+            name
+            for language in manual.languages()
+            for _alt, name in manual.IMAGE.findall(manual.load(language))
+            if not (manual.image_dir(language) / name).is_file()
+        ]
+        assert manual.languages() and not missing, f"manual files not in the package: {missing}"
         print(f"UnitDeck {__version__}: Qt ok")
         return
     # Qt is imported only after the root check, so the check runs even if Qt is broken.

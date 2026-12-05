@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-05
+
+### Added
+
+- User manual inside the application, in the selected language (#73): *Info → Manual* (`F1`) in the desktop application, with screenshots and a section list; `F1` in `unitdeck-tui`, text only with its table of contents. The same manual is a page of the project site, in English and Italian, linked from the home page. One Markdown file per language is the source of all three; the desktop screenshots are generated once per language.
+
 ## [0.5.1] - 2026-12-05
 
 ### Fixed
@@ -126,7 +132,8 @@ Upgrading from 0.2.0 fails with this release: use 0.3.1.
 - GPL-3.0-or-later license.
 - This changelog, in English and Italian.
 
-[Unreleased]: https://github.com/n1c0p/UnitDeck/compare/v0.5.1...develop
+[Unreleased]: https://github.com/n1c0p/UnitDeck/compare/v0.6.0...develop
+[0.6.0]: https://github.com/n1c0p/UnitDeck/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/n1c0p/UnitDeck/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/n1c0p/UnitDeck/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/n1c0p/UnitDeck/compare/v0.4.0...v0.4.1

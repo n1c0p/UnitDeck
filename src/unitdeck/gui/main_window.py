@@ -9,6 +9,7 @@ from PyQt6.QtWidgets import QMainWindow, QMenuBar, QMessageBox, QTabWidget
 
 from unitdeck.backend.qt_runtime import QtRuntime
 from unitdeck.backend.systemd import SystemBackend, UserBackend
+from unitdeck.gui.manual_dialog import ManualDialog
 from unitdeck.gui.unit_tab import UnitTab
 from unitdeck.gui.update_dialog import UpdateDialog
 from unitdeck.i18n import language, set_language, tr
@@ -91,6 +92,8 @@ class MainWindow(QMainWindow):
         updates.toggled.connect(lambda on: self._settings.setValue("check_updates", on))
 
         info = bar.addMenu(tr("Info"))
+        info.addAction(tr("Manual"), "F1", self._manual)
+        info.addSeparator()
         info.addAction(tr("Check for updates…"), self._check_updates)
         info.addSeparator()
         info.addAction(tr("About UnitDeck…"), self._about)
@@ -108,6 +111,9 @@ class MainWindow(QMainWindow):
         super().closeEvent(event)
 
     # ---- info menu --------------------------------------------------------------------------
+
+    def _manual(self) -> None:
+        ManualDialog(self).show()  # not modal: it stays open next to the list
 
     def _about(self) -> None:
         url = f"https://github.com/{REPOSITORY}"
