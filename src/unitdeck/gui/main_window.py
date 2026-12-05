@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from PyQt6.QtCore import QSettings, QTimer
+from PyQt6.QtCore import QCoreApplication, QLibraryInfo, QSettings, QTimer, QTranslator
 from PyQt6.QtGui import QActionGroup
 from PyQt6.QtWidgets import QMainWindow, QMenuBar, QMessageBox, QTabWidget
 
@@ -11,10 +11,19 @@ from unitdeck.backend.qt_runtime import QtRuntime
 from unitdeck.backend.systemd import SystemBackend, UserBackend
 from unitdeck.gui.unit_tab import UnitTab
 from unitdeck.gui.update_dialog import UpdateDialog
-from unitdeck.i18n import set_language, tr
+from unitdeck.i18n import language, set_language, tr
 from unitdeck.updater import REPOSITORY, Release, Updater, is_dev_version
 
 STARTUP_CHECK_DELAY_MS = 3000
+
+
+def apply_qt_translation(translator: QTranslator) -> None:
+    """Qt's own strings (wizard and message box buttons) follow the language of the catalogue."""
+    app = QCoreApplication.instance()
+    app.removeTranslator(translator)
+    folder = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
+    if language() != "en" and translator.load(f"qtbase_{language()}", folder):
+        app.installTranslator(translator)
 
 
 class MainWindow(QMainWindow):
@@ -24,6 +33,8 @@ class MainWindow(QMainWindow):
         self.resize(1150, 650)
         self._settings = QSettings()
         set_language(self._settings.value("language", "system"))
+        self._qt_translator = QTranslator(self)
+        apply_qt_translation(self._qt_translator)
         self._runtime = QtRuntime(self)
         self._backends: list[SystemBackend | UserBackend] = []
         self._updater = Updater(self)
@@ -89,6 +100,7 @@ class MainWindow(QMainWindow):
     def _change_language(self, code: str) -> None:
         self._settings.setValue("language", code)
         set_language(code)
+        apply_qt_translation(self._qt_translator)
         QTimer.singleShot(0, self._build)  # not from inside the menu's own signal
 
     def closeEvent(self, event) -> None:

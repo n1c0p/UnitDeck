@@ -77,3 +77,18 @@ def test_tr_and_language_switch():
     assert i18n.tr("Start") == "Avvia"
     assert i18n.tr("not in catalogue") == "not in catalogue"
     assert i18n.resolve("en") == "en" and i18n.resolve("system") in ("en", "it")
+
+
+def test_qt_standard_buttons_follow_the_language():
+    from PyQt6.QtCore import QCoreApplication, QTranslator
+
+    from unitdeck.gui.main_window import apply_qt_translation
+    from unitdeck.i18n import set_language
+
+    translator = QTranslator()
+    set_language("it")
+    apply_qt_translation(translator)
+    assert QCoreApplication.translate("QWizard", "< &Back") == "< &Precedente"
+    set_language("en")
+    apply_qt_translation(translator)
+    assert QCoreApplication.translate("QWizard", "< &Back") == "< &Back"

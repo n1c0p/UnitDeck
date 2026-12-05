@@ -8,6 +8,13 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e i
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-05
+
+### Corretto
+
+- I pacchetti compilati oggi non partivano su Fedora 41 (`undefined symbol: XML_SetHashSalt16Bytes`): il runtime Python nel bundle segue la `libexpat` della macchina di build e richiede simboli che le distribuzioni più vecchie non hanno. `libexpat` ora fa parte del bundle, come `libbz2`.
+- Applicazione desktop in italiano: i pulsanti standard di Qt restavano in inglese (Back, Next e Cancel nella procedura guidata del nuovo servizio, il pulsante dei dettagli nei messaggi di errore). Ora viene caricata la traduzione di Qt per la lingua selezionata.
+
 ## [0.5.0] - 2026-11-10
 
 ### Aggiunto
@@ -119,7 +126,8 @@ L'aggiornamento dalla 0.2.0 fallisce con questa release: usa la 0.3.1.
 - Licenza GPL-3.0-or-later.
 - Questo changelog, in inglese e in italiano.
 
-[Unreleased]: https://github.com/n1c0p/UnitDeck/compare/v0.5.0...develop
+[Unreleased]: https://github.com/n1c0p/UnitDeck/compare/v0.5.1...develop
+[0.5.1]: https://github.com/n1c0p/UnitDeck/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/n1c0p/UnitDeck/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/n1c0p/UnitDeck/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/n1c0p/UnitDeck/compare/v0.3.1...v0.4.0
