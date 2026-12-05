@@ -19,7 +19,7 @@ MAINTAINER="${DEB_MAINTAINER:-Nicola Palmieri <npalmieri@hotmail.com>}"
 mkdir -p dist
 
 QT_LIBS="libxcb-cursor0, libegl1, libgl1, libxkbcommon0, libxkbcommon-x11-0, libdbus-1-3, libfontconfig1, libfreetype6, libglib2.0-0t64 | libglib2.0-0, libx11-6, libx11-xcb1, libxcb1, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-randr0, libxcb-render-util0, libxcb-shape0, libxcb-sync1, libxcb-xfixes0, libxcb-xkb1, libxcb-util1, libwayland-client0, libwayland-cursor0, libwayland-egl1"
-PY_LIBS="libc6 (>= 2.39), libgssapi-krb5-2, libssl3t64 | libssl3, zlib1g, liblzma5, libzstd1, libexpat1, libffi8"
+PY_LIBS="libc6 (>= 2.39), libgssapi-krb5-2, libssl3t64 | libssl3, zlib1g, liblzma5, libzstd1, libffi8"
 
 build() {  # build TREE PACKAGE DEPENDS RECOMMENDS DESCRIPTION-FILE
     tree="$1"; package="$2"; depends="$3"; recommends="$4"; description="$5"

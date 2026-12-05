@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Packages built today did not start on Fedora 41 (`undefined symbol: XML_SetHashSalt16Bytes`): the bundled Python runtime follows the build host's `libexpat` and needs symbols older distributions lack. `libexpat` is now part of the bundle, like `libbz2`.
 - Desktop application in Italian: the standard Qt buttons were still in English (Back, Next and Cancel in the new-service wizard, the details button of error messages). Qt's own translation is now loaded for the selected language.
 
 ## [0.5.0] - 2026-11-10

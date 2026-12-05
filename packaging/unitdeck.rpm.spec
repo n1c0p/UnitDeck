@@ -10,7 +10,7 @@
 %global __os_install_post %{nil}
 %global _build_id_links none
 
-%global py_libs libgssapi_krb5.so.2()(64bit) libssl.so.3()(64bit) libcrypto.so.3()(64bit) libz.so.1()(64bit) liblzma.so.5()(64bit) libzstd.so.1()(64bit) libexpat.so.1()(64bit) libffi.so.8()(64bit)
+%global py_libs libgssapi_krb5.so.2()(64bit) libssl.so.3()(64bit) libcrypto.so.3()(64bit) libz.so.1()(64bit) liblzma.so.5()(64bit) libzstd.so.1()(64bit) libffi.so.8()(64bit)
 
 Name:           unitdeck
 Version:        %{_version}
