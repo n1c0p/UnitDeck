@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-05
+
 ### Fixed
 
 - Desktop application in Italian: the standard Qt buttons were still in English (Back, Next and Cancel in the new-service wizard, the details button of error messages). Qt's own translation is now loaded for the selected language.
@@ -123,7 +125,8 @@ Upgrading from 0.2.0 fails with this release: use 0.3.1.
 - GPL-3.0-or-later license.
 - This changelog, in English and Italian.
 
-[Unreleased]: https://github.com/n1c0p/UnitDeck/compare/v0.5.0...develop
+[Unreleased]: https://github.com/n1c0p/UnitDeck/compare/v0.5.1...develop
+[0.5.1]: https://github.com/n1c0p/UnitDeck/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/n1c0p/UnitDeck/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/n1c0p/UnitDeck/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/n1c0p/UnitDeck/compare/v0.3.1...v0.4.0
