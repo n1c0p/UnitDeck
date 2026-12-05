@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Desktop application in Italian: the standard Qt buttons were still in English (Back, Next and Cancel in the new-service wizard, the details button of error messages). Qt's own translation is now loaded for the selected language.
+
 ## [0.5.0] - 2026-11-10
 
 ### Added
