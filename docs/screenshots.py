@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 Nicola Palmieri (n1c0p)
-"""Regenerate the screenshots: docs/screenshot.png and docs/screenshots/ (gui-*.png, tui-*.svg).
+"""Regenerate the screenshots: those of the desktop application, once per language of the
+manual, in src/unitdeck/manual/img/<lang>/ (gui-*.png, shown by the manual, the README and
+the site), and those of the terminal interface in docs/screenshots/ (tui-*.svg).
 
 Runs the real applications without a screen (Qt offscreen, Textual headless) on the test
 suite's fake D-Bus runtime with made-up units: no real service or setting is read or changed,
@@ -20,10 +22,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "screenshots"
+MANUAL_IMG = ROOT / "src" / "unitdeck" / "manual" / "img"
 sys.path.insert(0, str(ROOT / "tests"))
 
 from fake_transport import FakeRuntime, FakeTransport  # noqa: E402
 
+from unitdeck import manual  # noqa: E402
 from unitdeck.backend import base  # noqa: E402
 from unitdeck.tui.app import UnitDeckApp  # noqa: E402
 
@@ -210,16 +214,12 @@ def shoot_gui(own_dir: str) -> None:
     app.setStyle("Fusion")  # same look on any machine; offscreen has no platform theme
     QIcon.setThemeName("Adwaita")
     settings = QSettings()
-    settings.setValue("language", "en")
     settings.setValue("check_updates", False)
 
     from unitdeck.gui import main_window
     from unitdeck.gui.edit_dialog import EditDialog
     from unitdeck.gui.log_viewer import LogViewer
     from unitdeck.gui.new_service_wizard import NewServiceWizard
-
-    runtime = make_runtime(own_dir)
-    main_window.QtRuntime = lambda parent: runtime
 
     def save(widget, path: Path) -> None:
         widget.show()
@@ -235,55 +235,64 @@ def shoot_gui(own_dir: str) -> None:
                 return index.data(UnitRole)
         raise LookupError(name)
 
-    def edit(tab, unit, where: str) -> EditDialog:
-        dialog = EditDialog(tab._backend, unit, window)
-        dialog.resize(1150, 600)
-        dialog._info.setText(dialog._info.text().replace(own_dir, where))
-        return dialog
+    for language in manual.languages():
+        out = MANUAL_IMG / language
+        out.mkdir(parents=True, exist_ok=True)
+        settings.setValue("language", language)
+        runtime = make_runtime(own_dir)
+        main_window.QtRuntime = lambda parent, runtime=runtime: runtime
 
-    window = main_window.MainWindow()
-    window.resize(*WINDOW)
-    tabs = window.centralWidget()
-    system_tab, user_tab = tabs.widget(0), tabs.widget(1)
-    window.show()
-    QTest.qWait(300)
-    nginx = unit_of(system_tab, "nginx.service")
-    save(window, ROOT / "docs" / "screenshot.png")
+        window = main_window.MainWindow()
+        window.resize(*WINDOW)
 
-    # the failed nginx: its journal, then a drop-in for it
-    logs = LogViewer(nginx.name, system_tab._backend.scope, runtime, window)
-    logs.resize(1000, 330)
-    save(logs, OUT / "gui-logs.png")
-    logs.close()
-    dropin = edit(system_tab, nginx, "/etc/systemd/system")
-    text = dropin._editor.toPlainText()
-    dropin._editor.setPlainText(text + "Restart=on-failure\nRestartSec=5s\n")
-    save(dropin, OUT / "gui-dropin.png")
-    dropin.reject()
+        def edit(tab, unit, where: str, window=window) -> EditDialog:
+            dialog = EditDialog(tab._backend, unit, window)
+            dialog.resize(1150, 600)
+            dialog._info.setText(dialog._info.text().replace(own_dir, where))
+            return dialog
 
-    # a unit of one's own: edited directly, a typo flagged
-    tabs.setCurrentIndex(1)
-    backup = unit_of(user_tab, "backup.service")
-    editor = edit(user_tab, backup, "~/.config/systemd/user")
-    save(editor, OUT / "gui-editor.png")
-    editor.reject()
+        tabs = window.centralWidget()
+        system_tab, user_tab = tabs.widget(0), tabs.widget(1)
+        window.show()
+        QTest.qWait(300)
+        nginx = unit_of(system_tab, "nginx.service")
+        save(window, out / "gui-main.png")
 
-    # new service from a template, ExecStart= filled in and verified
-    wizard = NewServiceWizard(user_tab._backend, window)
-    wizard.setField("name", "sync-photos")
-    wizard.show()
-    while wizard.currentId() < 2:
-        wizard.next()
-    page = wizard.currentPage()
-    text = page._editor.toPlainText()
-    page._editor.setPlainText(
-        text.replace("ExecStart=\n", "ExecStart=/usr/bin/rsync -a %h/Pictures/ /mnt/nas/photos/\n")
-    )
-    page.verify()
-    QTest.qWait(1500)
-    save(wizard, OUT / "gui-new-service.png")
-    wizard.reject()
-    window.close()
+        # the failed nginx: its journal, then a drop-in for it
+        logs = LogViewer(nginx.name, system_tab._backend.scope, runtime, window)
+        logs.resize(1000, 330)
+        save(logs, out / "gui-logs.png")
+        logs.close()
+        dropin = edit(system_tab, nginx, "/etc/systemd/system")
+        text = dropin._editor.toPlainText()
+        dropin._editor.setPlainText(text + "Restart=on-failure\nRestartSec=5s\n")
+        save(dropin, out / "gui-dropin.png")
+        dropin.reject()
+
+        # a unit of one's own: edited directly, a typo flagged
+        tabs.setCurrentIndex(1)
+        backup = unit_of(user_tab, "backup.service")
+        editor = edit(user_tab, backup, "~/.config/systemd/user")
+        save(editor, out / "gui-editor.png")
+        editor.reject()
+
+        # new service from a template, ExecStart= filled in and verified
+        wizard = NewServiceWizard(user_tab._backend, window)
+        wizard.setField("name", "sync-photos")
+        wizard.show()
+        while wizard.currentId() < 2:
+            wizard.next()
+        page = wizard.currentPage()
+        text = page._editor.toPlainText()
+        command = "ExecStart=/usr/bin/rsync -a %h/Pictures/ /mnt/nas/photos/\n"
+        page._editor.setPlainText(text.replace("ExecStart=\n", command))
+        page.verify()
+        QTest.qWait(1500)
+        save(wizard, out / "gui-new-service.png")
+        wizard.reject()
+        window.close()
+        window.deleteLater()
+        QTest.qWait(100)
 
 
 if __name__ == "__main__":
@@ -292,5 +301,5 @@ if __name__ == "__main__":
         base.own_unit_dir = lambda scope: own_dir
         asyncio.run(shoot_tui(own_dir))
         shoot_gui(own_dir)
-    shots = [ROOT / "docs" / "screenshot.png", *sorted(OUT.iterdir())]
+    shots = [*sorted(MANUAL_IMG.rglob("*.png")), *sorted(OUT.iterdir())]
     print("\n".join(str(p.relative_to(ROOT)) for p in shots))

@@ -23,7 +23,7 @@ from unitdeck.i18n import tr
 from unitdeck.messages import ACTION_LABELS, AUTH_ERRORS, readable
 from unitdeck.tui.logs import LogScreen
 from unitdeck.tui.polkit import TtyAgent, graphical_session
-from unitdeck.tui.screens import ConfirmScreen, EditScreen, NewServiceScreen
+from unitdeck.tui.screens import ConfirmScreen, EditScreen, ManualScreen, NewServiceScreen
 
 STATE_STYLES = {"active": "green", "failed": "bold red"}
 COLUMNS = ("Name", "Description", "Load", "State", "Startup")
@@ -177,6 +177,7 @@ class UnitDeckApp(App[None]):
         Binding("slash", "focus_search", "Search", key_display="/"),
         Binding("f", "cycle_filter", "Filter"),
         Binding("f5", "refresh", "Refresh"),
+        Binding("f1", "manual", "Manual"),
         Binding("q", "quit", "Quit"),
     ]
 
@@ -397,6 +398,9 @@ class UnitDeckApp(App[None]):
     def action_cycle_filter(self) -> None:
         if self.pane:
             self.pane.cycle_filter()
+
+    def action_manual(self) -> None:
+        self.push_screen(ManualScreen())
 
     def action_refresh(self) -> None:
         if self.pane:

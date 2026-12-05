@@ -20,8 +20,13 @@ def main() -> None:
     from unitdeck.tui.app import UnitDeckApp
 
     if "--check" in sys.argv[1:]:  # packaging smoke test: the application and its widgets import
+        from markdown_it import MarkdownIt
+
+        from unitdeck import manual
         from unitdeck.tui import logs, polkit, screens  # noqa: F401
 
+        # the manual is in the package and Textual's own Markdown parser can read it
+        assert MarkdownIt("gfm-like").parse(manual.load("en"))
         print(f"UnitDeck {__version__}: TUI ok")
         return
     UnitDeckApp().run()
